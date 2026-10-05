@@ -1,0 +1,23 @@
+=== ch3 worked example: one raw embedding call ===
+captured_at: 2026-08-19 17:05:04
+model: gemini-embedding-2
+POST https://generativelanguage.googleapis.com/v1beta/models/gemini-embedding-2:embedContent
+request body:
+{
+  "content": {
+    "parts": [
+      {
+        "text": "The home server is called walnut and it runs Debian."
+      }
+    ]
+  },
+  "embedContentConfig": {
+    "outputDimensionality": 768
+  }
+}
+HTTP 200  latency 0.96s
+response keys: embedding, usageMetadata
+embedding.values length: 768
+first 5 values: -0.02421, 0.02280, 0.02731, 0.01059, -0.00161
+vector norm: 1.000000
+usageMetadata: {"promptTokenCount": 11, "promptTokenDetails": [{"modality": "TEXT", "tokenCount": 11}]}

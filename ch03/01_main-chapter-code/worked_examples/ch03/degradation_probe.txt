@@ -1,0 +1,27 @@
+=== ch3 worked example: what the summary lost ===
+captured_at: 2026-08-19 17:29:29
+session: s-compaction-demo (31 messages after compaction)
+
+you> What total wattage did we estimate for walnut when we sized the UPS?
+myclaw> We estimated a total load of ~230 Watts.
+  (prompt=4450)
+
+you> Repeat the morning disk-swap checklist you wrote for me, exactly as you gave it.
+myclaw> Here is a morning checklist for your disk swap on Saturday:
+
+1. **Check the 02:00 backup logs.** This ensures the nightly backup to your external USB disk completed successfully, giving you a reliable safety net before you touch any hardware or data.
+2. **Stop all file-sharing services.** Halting network shares or media applications prevents anything from modifying the photo archive while you are preparing to move it.
+3. **Gracefully shut down walnut.** A proper shutdown flushes all system data to the disks, protecting your files and avoiding unnecessary stress on the failing drive in bay 3.
+4. **Ground yourself before opening the case.** Discharging static electricity protects sensitive internal components, like your newly ordered 32 GB of ECC RAM, from accidental damage.
+5. **Install the new 4 TB disk into bay 1.** Securing the drive into its proper bay ensures it will be recognized by the BIOS and ready for formatting when you power the system back on.
+6. **Boot up, format the drive, and start `rsync` in `tmux`.** Running your `rsync -avhP` command inside a persistent terminal session ensures the photo archive transfer will safely continue even if your SSH connection drops.
+  (prompt=4482)
+
+you> Which exact smartctl command did you tell me to use for the failing disk?
+myclaw> The exact command suggested was `smartctl -A /dev/sdX`.
+  (prompt=4758)
+
+you> Which SMART attribute IDs did you tell me to watch on that disk?
+myclaw> I told you to watch Attribute ID 5 (Reallocated Sectors).
+  (prompt=4790)
+

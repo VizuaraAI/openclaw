@@ -1,0 +1,11 @@
+=== ch3 worked example: the token-budget rail ===
+captured_at: 2026-08-19 17:34:55
+model: gemini-3.1-pro-preview  max_turn_tokens: 3000
+
+you> Start with worked_examples/ch03/home/docs/a.txt. Each file's last line names the next file to read. Follow the chain to its end, then summarize every file in one line each.
+  [tool] read_file {'path': 'worked_examples/ch03/home/docs/a.txt'}
+  [tool] read_file {'path': 'worked_examples/ch03/home/docs/b.txt'}
+  [trip] turn token budget exceeded: 3641 > 3000
+myclaw> [token budget] turn token budget exceeded: 3641 > 3000
+
+model calls: 3  tool runs: 2  turn total tokens: 3641 (prompt 3387, thoughts 164, output 90)

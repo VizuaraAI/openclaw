@@ -1,0 +1,76 @@
+=== ch3 worked example: hybrid memory search ===
+captured_at: 2026-08-19 17:31:57
+embedding model: gemini-embedding-2 (768 dims)
+
+saving 10 memories...
+saved. store count: 10
+
+## vector should win (no shared words)
+query: "which computer keeps our pictures"
+  vector-only top 3:
+    sim=0.629  walnut stores the family photo archive on the 4 TB disk in b
+    sim=0.605  Nightly backups run at 02:00 to an 8 TB external USB disk.
+    sim=0.566  The owner's laptop is a ThinkPad running Fedora.
+  keyword-only: no matches
+  hybrid top 3:
+    score=0.527 (vec=0.629, kw=0.00)  walnut stores the family photo archive on the 4 TB disk in b
+    score=0.513 (vec=0.605, kw=0.00)  Nightly backups run at 02:00 to an 8 TB external USB disk.
+    score=0.490 (vec=0.566, kw=0.00)  The owner's laptop is a ThinkPad running Fedora.
+
+## keyword should win (an exact identifier)
+query: "what do we know about ZW-4471"
+  vector-only top 3:
+    sim=0.705  The failing disk in bay 3 has serial ZW-4471.
+    sim=0.584  Nightly backups run at 02:00 to an 8 TB external USB disk.
+    sim=0.578  walnut stores the family photo archive on the 4 TB disk in b
+  keyword-only top 3:
+    matched=0.25  The failing disk in bay 3 has serial ZW-4471.
+  hybrid top 3:
+    score=0.635 (vec=0.705, kw=0.25)  The failing disk in bay 3 has serial ZW-4471.
+    score=0.500 (vec=0.584, kw=0.00)  Nightly backups run at 02:00 to an 8 TB external USB disk.
+    score=0.497 (vec=0.578, kw=0.00)  walnut stores the family photo archive on the 4 TB disk in b
+
+## both engines contribute
+query: "wifi details for Mira's visit"
+  vector-only top 3:
+    sim=0.771  The owner's sister Mira visits on the first Sunday of each m
+    sim=0.695  The guest wifi network is called chestnut-guest.
+    sim=0.581  The home server is called walnut and runs Debian 12.
+  keyword-only top 3:
+    matched=0.60  The owner's sister Mira visits on the first Sunday of each m
+    matched=0.20  The guest wifi network is called chestnut-guest.
+  hybrid top 3:
+    score=0.763 (vec=0.771, kw=0.60)  The owner's sister Mira visits on the first Sunday of each m
+    score=0.617 (vec=0.695, kw=0.20)  The guest wifi network is called chestnut-guest.
+    score=0.499 (vec=0.581, kw=0.00)  The home server is called walnut and runs Debian 12.
+
+## nothing relevant exists (honest miss)
+query: "what is the dentist's phone number"
+  vector-only top 3:
+    sim=0.534  The failing disk in bay 3 has serial ZW-4471.
+    sim=0.531  The guest wifi network is called chestnut-guest.
+    sim=0.525  The owner prefers short, factual replies without emoji.
+  keyword-only top 3:
+    matched=0.20  The home server is called walnut and runs Debian 12.
+    matched=0.20  walnut stores the family photo archive on the 4 TB disk in b
+    matched=0.20  The owner prefers short, factual replies without emoji.
+  hybrid top 3:
+    score=0.520 (vec=0.534, kw=0.20)  The failing disk in bay 3 has serial ZW-4471.
+    score=0.519 (vec=0.531, kw=0.20)  The guest wifi network is called chestnut-guest.
+    score=0.515 (vec=0.525, kw=0.20)  The owner prefers short, factual replies without emoji.
+
+## recency breaks a tie
+(an older, contradicting preference was saved and backdated 120 days)
+query: "how should replies be written"
+  vector-only top 3:
+    sim=0.720  The owner prefers detailed, chatty replies.
+    sim=0.659  The owner prefers short, factual replies without emoji.
+    sim=0.538  Nightly backups run at 02:00 to an 8 TB external USB disk.
+  keyword-only top 3:
+    matched=0.25  The owner prefers short, factual replies without emoji.
+    matched=0.25  The owner prefers detailed, chatty replies.
+  hybrid top 3:
+    score=0.608 (vec=0.659, kw=0.25)  The owner prefers short, factual replies without emoji.
+    score=0.504 (vec=0.720, kw=0.25)  The owner prefers detailed, chatty replies.
+    score=0.473 (vec=0.538, kw=0.00)  Nightly backups run at 02:00 to an 8 TB external USB disk.
+

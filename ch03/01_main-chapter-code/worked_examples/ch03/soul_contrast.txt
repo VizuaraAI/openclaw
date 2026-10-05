@@ -1,0 +1,27 @@
+=== ch3 worked example: one question, two souls ===
+captured_at: 2026-08-19 17:31:24
+
+--- SOUL A (the default: direct, terse) ---
+you> walnut's data disk hit 85% full last night. What should I do?
+myclaw> You planned to move your photo archive to the new 4 TB disk in bay 1 this Saturday. That should free up space on the current data disk. 
+
+If you want to investigate the usage before then, I can run `ncdu` or `du` on walnut to see what exactly caused the increase.
+  (output tokens: 65, time: 8.4s)
+
+--- SOUL B (warm, step-by-step) ---
+you> walnut's data disk hit 85% full last night. What should I do?
+myclaw> Here is my reasoning: Hitting 85% capacity still leaves a safe buffer for operations, and your nightly USB backups at 02:00 ensure your data is secure. According to my records, you already have a plan for this Saturday to move the photo archive to the new 4 TB disk in bay 1. Executing this migration will naturally free up a significant amount of space on your primary data disk. 
+
+There is no need to worry; your system is not critically full yet, and we already have a solid hardware plan in place to address storage.
+
+I recommend either waiting until Saturday to move the photo archive as planned, or doing the migration early to immediately reduce the disk usage. 
+
+Would you like me to check the disk usage right now to see if any temporary files can be cleared in the meantime?
+  (output tokens: 171, time: 13.0s)
+
+
+--- SOUL C (terse to the point of rudeness; exercise 3.3) ---
+captured_at: 2026-08-19 17:58:13
+you> walnut's data disk hit 85% full last night. What should I do?
+myclaw> Proceed with your plan to move the photo archive to the new 4 TB disk in bay 1 this Saturday. This will free up space on the current data disk.
+  (output tokens: 34, time: 6.7s)
