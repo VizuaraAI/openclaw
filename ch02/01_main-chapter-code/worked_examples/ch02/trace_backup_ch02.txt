@@ -1,0 +1,29 @@
+=== ch2 worked example: backup question on the real loop ===
+captured_at: 2026-08-16T00:16:03
+model: gemini-3.1-pro-preview
+[user -> agent] did the nightly backup run last night?
+
+--- model call 1 ---
+latency: 5.67 s
+usage: candidatesTokenCount=20, promptTokenCount=408, thoughtsTokenCount=425, totalTokenCount=853
+model returned: functionCall read_file args={"path": "logs/backup.log"} id=call_1463777
+
+--- model call 2 ---
+latency: 5.12 s
+usage: candidatesTokenCount=54, promptTokenCount=1150, thoughtsTokenCount=273, totalTokenCount=1477
+model returned text: "Yes, the backup ran successfully yesterday (Aug 15) at 2:00 AM. Tonight's backup hasn't run yet since it's only 12:16 AM; it usually starts at 2:00 AM."
+
+[tool ran, policy=record] read_file {"path": "logs/backup.log"}
+  result: {"content": "2026-08-12 02:00:03 backup started (target: /mnt/nas/homeserver)\n2026-08-12 02:14:47 backup completed OK (14982 files, 1.8 GB)\n2026-08-13 02:00:02 backup started (target: /mnt/nas/homeserver)\n2026-08-13 02:13:58 backup completed OK (14991 files, 1.8 GB)\n2026-08-14 02:00:03 backup started (target: /mnt/nas/homeserver)\n2026-08-14 02:15:22 backup completed OK (15004 files, 1.9 GB)\n
+
+=== totals ===
+{
+  "model_calls": 2,
+  "tool_runs": 1,
+  "latency_s": 10.8,
+  "prompt_tokens": 1558,
+  "thoughts_tokens": 698,
+  "output_tokens": 74,
+  "total_tokens": 2330
+}
+final_reply: "Yes, the backup ran successfully yesterday (Aug 15) at 2:00 AM. Tonight's backup hasn't run yet since it's only 12:16 AM; it usually starts at 2:00 AM."

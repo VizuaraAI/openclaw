@@ -1,0 +1,38 @@
+=== ch2 worked example: a turn that needs two tools ===
+captured_at: 2026-09-16T12:02:53
+model: gemini-3.1-pro-preview
+[user -> agent] check whether the nightly backup ran, and save a one-line status summary to backup_status.txt
+
+--- model call 1 ---
+latency: 6.38 s
+usage: candidatesTokenCount=20, promptTokenCount=421, thoughtsTokenCount=285, totalTokenCount=726
+model returned: functionCall read_file args={"path": "logs/backup.log"} id=call_332999
+
+--- model call 2 ---
+latency: 3.4 s
+usage: candidatesTokenCount=53, promptTokenCount=1023, thoughtsTokenCount=132, totalTokenCount=1208
+model returned: functionCall write_file args={"content": "Nightly backup for 2026-09-16 completed successfully at 02:16:09.", "path": "backup_status.txt"} id=call_343553
+
+--- model call 3 ---
+latency: 2.56 s
+usage: candidatesTokenCount=29, promptTokenCount=1223, thoughtsTokenCount=18, totalTokenCount=1270
+model returned text: "The nightly backup ran successfully this morning at 02:16. I've saved the status summary to backup_status.txt."
+
+[tool ran, policy=record] read_file {"path": "logs/backup.log"}
+  result: {"content": "2026-09-13 02:00:03 backup started (target: /mnt/nas/homeserver)\r\n2026-09-13 02:14:47 backup completed OK (14982 files, 1.8 GB)\r\n2026-09-14 02:00:02 backup started (target: /mnt/nas/homeserver)\r\n2026-09-14 02:13:58 backup completed OK (14991 files, 1.8 GB)\r\n2026-09-15 02:00:03 backup started (target: /mnt/nas/homeserver)\r\n2026-09-15 02:15:22 backup completed OK (15004 files,
+
+[tool ran, policy=record] write_file {"content": "Nightly backup for 2026-09-16 completed successfully at 02:16:09.", "path": "backup_status.txt"}
+  result: {"written_bytes": 65}
+
+=== totals ===
+{
+  "model_calls": 3,
+  "tool_runs": 2,
+  "latency_s": 12.35,
+  "prompt_tokens": 2667,
+  "thoughts_tokens": 435,
+  "output_tokens": 102,
+  "total_tokens": 3204
+}
+final_reply: "The nightly backup ran successfully this morning at 02:16. I've saved the status summary to backup_status.txt."
+backup_status.txt now holds: 'Nightly backup for 2026-09-16 completed successfully at 02:16:09.'

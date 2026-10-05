@@ -1,0 +1,40 @@
+=== ch2 worked example: one raw generateContent call ===
+captured_at: 2026-08-16 00:12:36
+model: gemini-3.1-pro-preview
+url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-pro-preview:generateContent
+question: In one sentence, what does HTTP status code 429 mean?
+latency_s: 4.22
+status_code: 200
+response_json:
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "HTTP status code 429 (\"Too Many Requests\") means that the client has sent too many requests to the server within a specific amount of time and is currently being rate-limited.",
+            "thoughtSignature": "Eu0HCuoHARFNMg/emFOtDOGaKsIKSLQULVFFjckB2VIPRNxqF8Q+h2+q0OIIo0p9W1p23/cnkpNeqB1ZPXuTu4pCS0o9F1qC2qR4ykRjKYxpLYat1Xbt/iKpwETsjf/7V8/odXvya9GmefVRzxL9S6P1gQQM7C/D1y2QTsVZVr2xsGKKkXaWs4X50l71tSR5y0daXZQR8VLwBu/LeJsOGc8MEV0wwIzpeibNeWGGWo5mf5rVeFJYVOJuaGFwmVVoB3Prk8XQyrUi9cScd9/1kaHt1J7caJSTVbS8PdsMcgNLc2JsrkCSihT+O0cjp+rC4aZFnxpOWJOI3Ho08qbd8LSI/MvA59z/xuPi55Ugb0ZT32T/pVHN4AEAc3Ogm0DMhS8143Sd/K7wT1jEJcp2E7WsS5jxi2GR0wTiv02VGg0HU19UxrylfFDBc4IQQOOkNF4zgnBQMzcrzQDywADMzrVQ/KNpoD73qoLaEVcwGdcEO6XQEVsWvCTCXToXFxFXOJfQCEABLCz0ddqCvdSMPRP224GjffD4nP+HLCHpwsSvUrProocSJTzgsN6QuP4rvM4rs1k5OHGA+HyMnrZTmpK5lEazqCFmIuPLQey3euda1oBnsVlJCBKIkU0AWO+0tT+sZDsqlNN09EN/95EAa/0MKDMjI2TlhVYN3t1pdX2wWDwML0arGKu8b2yVAMOlXe8zrQdafFhrOwWUDJOvawyYfOh4bg0HVCB59jXdULl9e6qHq0+V4+qyUbc3iaq3hMp7iwj/4Mx8mxm4wdqDv942MsfG4tj7KE6mPCIWFzwpfJPCS4OerZgSRHZjY8+s5UlPp6Etk2Rdr6WHPxB076H9ewxTPs4v85JPXA9jrDHEOMlowrJJgLFENr7KbFYMHgqNUkR2adY58c9pn6Vfdotw3Dlz/jgDTgVo5DehdALuofQtyCmODfrHdzP/JXLrC6ibG8Ritz/KFFLu5y6aMA7IBubZzL5jH/KZG4v+gGw6EllOvp9tQmVnM+1m/b1qieEcUMD3GT58PILgeuO4TlJ1YatrKpN8Uw7qMmeJ9AC5X7rxe0VYjc/uYWGZdLPxIJ3Rjg1A7uksAeRIGqgmPXwoiLGo6w63EvgVudAa5gXaaytDAh+zyygRJlgNsIn+ab6vnlAMWH8fHXdlf/kahfEVL3M9B2YqovBn6Sr8k/mz5kXjQ2QqHkVDZO8e+GvqUoG9ATdzaVuZGui6qkueXBOmXJabxNBw3ImN9DzhF0TFN6Hn6eE01qqNDBq9ngZW8EiDFAEkAUeVrqaEO+xZUzAdIJkjqxAsjXYDX22d7/gCjnQmOEUkHSYmqkI8yj35"
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 16,
+    "candidatesTokenCount": 38,
+    "totalTokenCount": 265,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 16
+      }
+    ],
+    "thoughtsTokenCount": 211,
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.1-pro-preview",
+  "responseId": "GLOAarKgLuaijuMP0bKvkA8"
+}

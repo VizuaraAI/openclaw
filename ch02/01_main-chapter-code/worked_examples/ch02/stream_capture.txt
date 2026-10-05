@@ -1,0 +1,32 @@
+=== ch2 worked example: SSE streaming ===
+model: gemini-3.1-pro-preview
+prompt: In about 120 words, explain why a chat interface feels faster when the reply is streamed token by token.
+captured_at: 2026-08-16 00:13:11
+events_total: 8
+events_with_text: 7
+time_to_first_text_s: 11.202
+total_s: 11.81
+final_usage: {'promptTokenCount': 25, 'candidatesTokenCount': 143, 'totalTokenCount': 1212, 'promptTokensDetails': [{'modality': 'TEXT', 'tokenCount': 25}], 'thoughtsTokenCount': 1044, 'serviceTier': 'standard'}
+reply_chars: 809
+
+first raw SSE lines on the wire (verbatim):
+data: {"candidates": [{"content": {"parts": [{"text": "A chat interface feels faster when replies are streamed token by  [...]
+data: {"candidates": [{"content": {"parts": [{"text": " primarily due to the psychology of perceived latency. Without st [...]
+data: {"candidates": [{"content": {"parts": [{"text": " entire response, making the wait feel tedious and slow. \n\nStre [...]
+
+chunk arrival (t seconds -> chars):
+  t=11.202  +70 chars
+  t=11.202  +140 chars
+  t=11.396  +116 chars
+  t=11.396  +135 chars
+  t=11.605  +159 chars
+  t=11.813  +153 chars
+  t=11.813  +36 chars
+  t=11.813  +0 chars
+
+assembled reply:
+A chat interface feels faster when replies are streamed token by token primarily due to the psychology of perceived latency. Without streaming, users must stare at a loading indicator until the AI generates the entire response, making the wait feel tedious and slow. 
+
+Streaming drastically reduces the "Time to First Token" (TTFT). Users see the initial words almost instantly and can begin reading immediately. Because humans process text sequentially, the AI continues generating subsequent tokens in the background while the user's attention is actively engaged. 
+
+Even if the total computing time is identical, this continuous visual feedback eliminates passive waiting. It transforms a frustrating pause into a dynamic, real-time conversational experience, creating a highly effective illusion of speed.

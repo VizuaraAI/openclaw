@@ -1,0 +1,12 @@
+=== ch2 worked example: 429 burst ===
+captured_at: 2026-08-16 00:56:55
+model: gemini-3.1-pro-preview
+requests: 256 across 32 threads in 33s
+tally: {"ok": 256, "429": 0, "other": 0}
+
+provider.generate during the burst printed:
+(nothing: no 429 seen)
+provider reply: 'ok'
+
+no 429 was returned during this burst
+

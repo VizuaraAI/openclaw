@@ -1,0 +1,9 @@
+=== ch2 worked example: OpenAI-compatible endpoint ===
+captured_at: 2026-08-16 00:14:32
+base_url: https://generativelanguage.googleapis.com/v1beta/openai
+model: gemini-3.7-flash
+question: In one sentence, what does HTTP status code 429 mean?
+reply: HTTP status code 429 indicates "Too Many Requests," meaning the client has exceeded the server's rate limit by sending too many requests in a given amount of time.
+usage: prompt=16 output=36 total=279
+finish_reason: stop
+latency_s: 3.77

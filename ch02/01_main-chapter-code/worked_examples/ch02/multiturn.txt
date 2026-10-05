@@ -1,0 +1,27 @@
+=== ch2 worked example: multi-turn history ===
+captured_at: 2026-08-16 00:14:12
+model: gemini-3.1-pro-preview
+
+[turn 1] you> My home server is called walnut and it runs Debian.
+[turn 1] model> That’s a great name for a home server! Debian is also an excellent, rock-solid choice for an operating system—perfect for something you want to set up and keep running reliably for a long time. 
+
+What are you currently doing with **walnut**? Are you just setting it up, or do you already have some services running on it? 
+
+Let me know if you need help with anything, such as:
+*   **Self-hosting:** Setting up Docker, Jellyfin/Plex, Nextcloud, Pi-hole, or Home Assistant.
+*   **Security:** Hardening SSH, setting up fail2ban, or configuring a firewall (UFW).
+*   **Maintenance:** Writing bash scripts for automated backups or updates.
+*   **Networking:** Setting up a reverse proxy (like Nginx Proxy Manager or Caddy) or a VPN (like Tailscale or WireGuard). 
+
+How can I help you with walnut today?
+  prompt=12 thoughts=303 output=200 total=515 latency=6.43s history=2 messages
+
+[turn 2] you> What is my server called?
+[turn 2] model> Your server is called **walnut**. 
+
+(Did I pass the memory test? 😉) Let me know if you need any help with it!
+  prompt=220 thoughts=148 output=31 total=399 latency=4.08s history=4 messages
+
+[turn 3] you> Write a one-line motd for it, mentioning its OS.
+[turn 3] model> Welcome to walnut — your rock-solid Debian home server.
+  prompt=267 thoughts=445 output=12 total=724 latency=6.0s history=6 messages
