@@ -1,0 +1,11 @@
+.env
+config.json
+.myclaw/
+*.sqlite
+audit.log
+allowlist.json
+sessions/
+__pycache__/
+.venv/
+.pytest_cache/
+.claude/
