@@ -1,3 +1,0 @@
-[21:42:18.422] config reloaded, applied live: ['model']
-[21:42:39.421] config NOT applied, file invalid: 1 validation error for GatewayConfig
-[21:42:42.414] config reloaded, applied live: ['model']

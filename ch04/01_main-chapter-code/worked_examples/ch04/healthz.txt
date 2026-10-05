@@ -1,4 +1,0 @@
-$ curl -s http://127.0.0.1:8787/healthz
-{"ok":true}
-$ curl -s http://127.0.0.1:8787/readyz
-{"ok":true,"sessions":0}

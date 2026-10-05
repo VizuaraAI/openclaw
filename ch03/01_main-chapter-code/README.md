@@ -36,20 +36,6 @@ The REPL now restores the last session and accepts the commands `/new`,
 `~/.myclaw/` (sessions, the workspace files, and `memory.sqlite`). Set
 `MYCLAW_HOME` in `.env` to use a different folder.
 
-The workspace files the chapter uses are in
-`worked_examples/ch03/home/workspace/`. Copy them into
-`~/.myclaw/workspace/` to start from the same files.
-
-The scripts behind the chapter's captures run from this folder, for
-example:
-
-```bash
-python worked_examples/ch03/meter_demo.py
-```
-
-They keep their state in `worked_examples/ch03/home/` rather than in
-`~/.myclaw/`, and most of them call the Gemini API.
-
 ## Tests
 
 ```bash
@@ -72,7 +58,6 @@ providers, so they need no API key and no network.
 | `myclaw/sessions.py` | session files, session keys, the token meter, compaction, and the memory flush |
 | `myclaw/memory.py` | the workspace files, embeddings, and the memory store with hybrid search |
 | `tests/` | the offline tests |
-| `worked_examples/ch03/` | the scripts behind the chapter's captures, the captures the chapter refers to, and the example workspace files in `home/workspace/` |
 
 ## Listings
 

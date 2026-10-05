@@ -1,2 +1,0 @@
-$ curl -s -X DELETE -H "Authorization: Bearer ..." http://127.0.0.1:8787/api/sessions/agent:main:main
-{"key":"agent:main:main","new_id":"s-20260819-161449-4a0930"}

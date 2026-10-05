@@ -1,6 +1,0 @@
-[21:40:28.324] queued -> agent:main:dm:alice: 'Say hello to Alice in exactly five words.'
-[21:40:28.324] start  -> agent:main:dm:alice (waited 0 ms)
-[21:40:28.337] queued -> agent:main:dm:bob: 'Say hello to Bob in exactly five words.'
-[21:40:28.337] start  -> agent:main:dm:bob (waited 0 ms)
-[21:40:34.978] finish -> agent:main:dm:alice (6.65s, 1251 tokens)
-[21:40:35.174] finish -> agent:main:dm:bob (6.84s, 1273 tokens)

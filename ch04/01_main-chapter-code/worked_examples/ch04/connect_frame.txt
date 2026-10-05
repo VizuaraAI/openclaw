@@ -1,2 +1,0 @@
--> {"type": "connect", "token": "tok-web-demo-4f2a", "peer": "owner", "scope": "main"}
-<- {"type":"connect","ok":true,"session":"agent:main:main","session_id":"s-20260819-161449-4a0930","messages":6,"model":"gemini-3.1-pro-preview"}

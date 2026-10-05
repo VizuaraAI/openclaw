@@ -24,16 +24,6 @@ The chapter's milestone is the terminal agent:
 python -m myclaw
 ```
 
-The scripts behind the chapter's captures also run from this folder, for
-example:
-
-```bash
-python worked_examples/ch02/raw_call.py
-```
-
-These scripts call the Gemini API and write their captures next to
-themselves.
-
 ## Tests
 
 ```bash
@@ -54,7 +44,6 @@ providers, so they need no API key and no network.
 | `myclaw/repl.py` | the terminal REPL |
 | `myclaw/__main__.py` | the entry point for `python -m myclaw` |
 | `tests/` | the offline tests |
-| `worked_examples/ch02/` | the scripts behind the chapter's captures, and the captures the chapter refers to |
 
 ## Listings
 
@@ -63,8 +52,8 @@ Where each listing of the chapter lives in this folder.
 | Listing | File | Code |
 |---|---|---|
 | 2.1 | `myclaw/config.py` | `DEFAULT_MODEL`, `CHEAP_MODEL`, `GEMINI_BASE_URL`, `SHELL`, `load_gemini_keys` |
-| 2.2 | `worked_examples/ch02/raw_call.py` | `main` (the listing shows its core) |
-| 2.3 | `worked_examples/ch02/stream_capture.py` | `main` (the listing shows its core) |
+| 2.2 | not included | the core of the capture script `raw_call.py` |
+| 2.3 | not included | the core of the capture script `stream_capture.py` |
 | 2.4 | `myclaw/providers.py` | imports, `ProviderError` |
 | 2.5 | `myclaw/providers.py` | `ToolCall`, `Usage`, `LLMResponse` |
 | 2.6 | `myclaw/providers.py` | `LLMProvider` |

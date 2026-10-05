@@ -1,7 +1,0 @@
-keys configured, in order: ['DEAD_KEY_redacted', 'GOOD_KEY_redacted']
-
-the provider printed:
-[provider] HTTP 400; attempt 1/4, next key, waiting 0s
-
-reply after rotation: 'ok'
-elapsed_s (no backoff wait on a dead key): 3.2

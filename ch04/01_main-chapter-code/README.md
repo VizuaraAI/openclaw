@@ -50,12 +50,7 @@ curl -s -H "Authorization: Bearer tok-web-demo-4f2a" \
 Replace `tok-web-demo-4f2a` with the token your gateway printed.
 
 For the milestone, open `http://127.0.0.1:8787/` in a browser and paste the
-token. Then, in a second terminal, run the terminal client:
-
-```bash
-python worked_examples/ch04/ws_client.py --token YOUR_TOKEN \
-    --send "hello there"
-```
+token.
 
 A config file with a mistyped key refuses to start with exit code 78:
 
@@ -87,7 +82,6 @@ providers, so they need no API key and no network.
 | `myclaw/gateway.py` | the gateway: config validation, the HTTP and WebSocket surfaces, the hub, and the config watcher |
 | `myclaw/static/chat.html` | the WebChat page |
 | `tests/` | the offline tests |
-| `worked_examples/ch04/` | the terminal client `ws_client.py`, the connect-frame script, and the captures the chapter refers to |
 
 ## Listings
 

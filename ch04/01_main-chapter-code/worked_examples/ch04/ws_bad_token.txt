@@ -1,2 +1,0 @@
-[21:43:00.218] intruder <- {"type":"error","error":"first frame must be connect with a valid token"}
-[21:43:00.220] intruder !! connection lost: received 1008 (policy violation); then sent 1008 (policy violation)
