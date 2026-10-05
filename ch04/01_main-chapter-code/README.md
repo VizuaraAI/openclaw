@@ -16,6 +16,15 @@ cp .env.example .env             # on Windows: copy .env.example .env
 Then put your Gemini API key in `.env` as `GEMINI_API_KEY`. The code needs
 Python 3.12 or later.
 
+On macOS, create the virtual environment with Python from Homebrew. The
+Python from python.org cannot load SQLite extensions, and the memory store
+in `myclaw/memory.py` needs one, sqlite-vec:
+
+```bash
+brew install python@3.12
+$(brew --prefix python@3.12)/bin/python3.12 -m venv .venv
+```
+
 ## Run
 
 Start the gateway:

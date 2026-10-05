@@ -53,6 +53,16 @@ cp .env.example .env             # on Windows: copy .env.example .env
 Then open `.env` and put your Gemini API key in it. Chapter 2 explains how
 to get a key and how MyClaw loads it.
 
+On macOS, use Python from Homebrew for chapters 3 and later. The Python
+from python.org cannot load SQLite extensions, and the memory store from
+chapter 3 on needs one, sqlite-vec. Create the virtual environment with
+it:
+
+```bash
+brew install python@3.12
+$(brew --prefix python@3.12)/bin/python3.12 -m venv .venv
+```
+
 From chapter 3 on, MyClaw keeps its state in `~/.myclaw/`: the session
 files, the workspace files, and the memory database. Every chapter folder
 uses that same folder, so the chapters share sessions and memory unless you
