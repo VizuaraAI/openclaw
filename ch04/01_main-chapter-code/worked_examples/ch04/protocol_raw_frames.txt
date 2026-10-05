@@ -1,0 +1,5 @@
+[21:43:14.754] raw -> message: 'Use memory_search to check what my NAS is called, then answer in one sentence.'
+[21:43:14.761] raw <- {"type":"connect","ok":true,"session":"agent:main:dm:proto","session_id":"s-20260819-161314-ff6d09","messages":0,"model":"gemini-3.1-pro-preview"}
+[21:43:21.020] raw <- {"type":"tool_event","session":"agent:main:dm:proto","event":"call","data":{"tool":"memory_search","args":{"query":"NAS"}}}
+[21:43:22.636] raw <- {"type":"tool_event","session":"agent:main:dm:proto","event":"result","data":{"tool":"memory_search","how":"silent","result":"{'results': [{'text': \"The owner's NAS is called stormbay.\", 'score': 0.841}]}"}}
+[21:43:26.695] raw <- {"type":"response","session":"agent:main:dm:proto","text":"Your NAS is called stormbay.","silent":false,"model":"gemini-3.1-pro-preview","usage":{"prompt":1853,"output":23,"total":2092},"queued_ms":0,"turn_s":11.93}

@@ -1,0 +1,1 @@
+[21:41:37.830] phone <- connect: ok session=agent:main:dm:dc messages=14 model=gemini-3.1-pro-preview

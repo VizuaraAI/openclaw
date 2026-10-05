@@ -1,0 +1,5 @@
+[gateway] invalid config bad.json: 1 validation error for GatewayConfig
+prot
+  Extra inputs are not permitted [type=extra_forbidden, input_value=9999, input_type=int]
+    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden
+exit code: 78
