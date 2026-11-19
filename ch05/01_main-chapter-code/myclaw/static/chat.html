@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>MyClaw WebChat</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0;
+         display: flex; flex-direction: column; height: 100vh;
+         background: #f4f4f2; }
+  #bar { padding: 8px 12px; background: #2d2a26; color: #eee;
+         font-size: 13px; }
+  #log { flex: 1; overflow-y: auto; padding: 12px; }
+  .msg { max-width: 44em; margin: 6px 0; padding: 8px 12px;
+         border-radius: 8px; white-space: pre-wrap; }
+  .you { background: #d8e8d8; margin-left: auto; }
+  .claw { background: #fff; border: 1px solid #ddd; }
+  .tool { color: #777; font-size: 12px; margin: 2px 12px;
+          font-family: monospace; }
+  .err { color: #a33; font-size: 13px; margin: 4px 12px; }
+  #row { display: flex; padding: 10px; gap: 8px;
+         background: #e8e6e2; }
+  #text { flex: 1; padding: 8px; font-size: 15px; }
+  button { padding: 8px 16px; }
+</style>
+</head>
+<body>
+<div id="bar">MyClaw &middot; <span id="status">enter your
+gateway token</span></div>
+<div id="log"></div>
+<div id="row">
+  <input id="text" placeholder="token first, then chat"
+         autofocus>
+  <button id="send">send</button>
+</div>
+<script>
+const log = document.getElementById("log");
+const status = document.getElementById("status");
+const input = document.getElementById("text");
+let ws = null, connected = false;
+
+function show(cls, text) {
+  const div = document.createElement("div");
+  div.className = cls;
+  div.textContent = text;
+  log.appendChild(div);
+  log.scrollTop = log.scrollHeight;
+}
+
+function connect(token) {
+  const scheme = location.protocol === "https:" ? "wss" : "ws";
+  ws = new WebSocket(`${scheme}://${location.host}/ws`);
+  ws.onopen = () => ws.send(JSON.stringify(
+    {type: "connect", token: token}));
+  ws.onmessage = (raw) => {
+    const frame = JSON.parse(raw.data);
+    if (frame.type === "connect" && frame.ok) {
+      connected = true;
+      status.textContent = `${frame.session} · `
+        + `${frame.messages} messages · ${frame.model}`;
+    } else if (frame.type === "response") {
+      show("msg claw", frame.text);
+      status.textContent = `${frame.session} · `
+        + `${frame.usage.total} tokens · ${frame.turn_s}s`;
+    } else if (frame.type === "tool_event") {
+      const d = frame.data;
+      show("tool", frame.event + " "
+        + (d.tool || d.text || d.reason || ""));
+    } else if (frame.type === "error") {
+      show("err", frame.error);
+    }
+  };
+  ws.onclose = () => {
+    connected = false;
+    status.textContent =
+      "disconnected - send your token to reconnect";
+  };
+}
+
+function send() {
+  const text = input.value.trim();
+  if (!text) return;
+  input.value = "";
+  if (!connected) {
+    connect(text);            // first message is the token
+    return;
+  }
+  show("msg you", text);
+  ws.send(JSON.stringify({type: "message", text: text}));
+}
+
+document.getElementById("send").onclick = send;
+input.addEventListener("keydown",
+  (e) => { if (e.key === "Enter") send(); });
+</script>
+</body>
+</html>

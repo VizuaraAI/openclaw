@@ -32,7 +32,7 @@ copy one chapter folder anywhere and run it on its own.
 | Chapter 2: Talking to an LLM, and making it act | [ch02/01_main-chapter-code](ch02/01_main-chapter-code) | `python -m myclaw` |
 | Chapter 3: Sessions, memory, and personality | [ch03/01_main-chapter-code](ch03/01_main-chapter-code) | `python -m myclaw` |
 | Chapter 4: The gateway | [ch04/01_main-chapter-code](ch04/01_main-chapter-code) | `python -m myclaw.gateway config.json` |
-| Chapter 5: Channels and MCP | Coming soon | |
+| Chapter 5: Channels and MCP | [ch05/01_main-chapter-code](ch05/01_main-chapter-code) | `python -m myclaw.gateway config.json` |
 | Chapter 6: The heartbeat | Coming soon | |
 | Chapter 7: Security, skills, and plugins | Coming soon | |
 | Chapter 8: Running MyClaw in the real world | Coming soon | |

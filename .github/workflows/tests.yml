@@ -11,7 +11,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
-        chapter: [ch02, ch03, ch04]
+        chapter: [ch02, ch03, ch04, ch05]
     runs-on: ${{ matrix.os }}
     defaults:
       run:
