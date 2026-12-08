@@ -42,6 +42,12 @@ example), and the chapter 3 scripts keep their state in
 The replies you get will differ from the printed captures, because the
 model does not answer the same way twice. The replies of
 `soul_contrast.py` also depend on what the workspace's daily logs hold.
+The chapter's capture ran in a home whose daily log already held the
+plan for the disk, so the model answered from it. In a fresh home, the
+model can instead try to check the disk with a tool. The workspace files
+mention tools, but the script registers none, so the API rejects the
+call (finish reason `MALFORMED_FUNCTION_CALL`) and the reply comes back
+empty.
 
 To use `ws_client.py`, start the chapter 4 gateway first, then connect
 with the token from its `config.json`:
