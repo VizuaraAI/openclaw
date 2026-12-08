@@ -36,6 +36,25 @@ The REPL now restores the last session and accepts the commands `/new`,
 `~/.myclaw/` (sessions, the workspace files, and `memory.sqlite`). Set
 `MYCLAW_HOME` in `.env` to use a different folder.
 
+## Workspace files
+
+The folder `workspace/` holds the workspace files that the chapter shows:
+`AGENTS.md`, `SOUL.md`, and `USER.md`. Copy them into
+`~/.myclaw/workspace/`, or into the `workspace` folder inside
+`MYCLAW_HOME` if you set it, and edit them there:
+
+```bash
+mkdir -p ~/.myclaw/workspace
+cp workspace/AGENTS.md workspace/SOUL.md workspace/USER.md ~/.myclaw/workspace/
+```
+
+`AGENTS.md` tells the agent to keep its daily log in
+`~/.myclaw/workspace/memory/`. If you set `MYCLAW_HOME`, change that path
+in your copy to the `workspace/memory` folder inside it.
+
+`SOUL_B.md` is the second soul that section 3.3.2 compares with the
+default one. To try it, copy it over `SOUL.md` in your workspace folder.
+
 ## Tests
 
 ```bash
@@ -57,6 +76,7 @@ providers, so they need no API key and no network.
 | `myclaw/__main__.py` | the entry point for `python -m myclaw` |
 | `myclaw/sessions.py` | session files, session keys, the token meter, compaction, and the memory flush |
 | `myclaw/memory.py` | the workspace files, embeddings, and the memory store with hybrid search |
+| `workspace/` | the example workspace files, and `SOUL_B.md`, the second soul from section 3.3.2 |
 | `tests/` | the offline tests |
 
 ## Listings

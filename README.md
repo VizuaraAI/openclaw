@@ -81,6 +81,12 @@ cd ch04/01_main-chapter-code
 pytest
 ```
 
+## Worked examples
+
+The folder [worked_examples](worked_examples) holds the scripts that the
+chapters name by path, such as `worked_examples/ch03/meter_demo.py`. Its
+README says how to run each script and which ones need an API key.
+
 ## License
 
 The code is released under the Apache License 2.0. See [LICENSE](LICENSE).

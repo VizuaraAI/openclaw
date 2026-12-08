@@ -1,0 +1,4 @@
+# What the scripts write when you run them
+home/
+*.txt
+*.json
