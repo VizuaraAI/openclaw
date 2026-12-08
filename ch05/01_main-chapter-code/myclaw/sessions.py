@@ -81,7 +81,7 @@ class SessionStore:
             f.write(line + "\n")
 
     def read(self, session_id: str) -> list[dict[str, Any]]:
-        """All events; a torn final line is skipped, not fatal."""
+        """All events, up to a torn final line if there is one."""
         path = self.path(session_id)
         if not path.exists():
             return []
@@ -97,14 +97,22 @@ class SessionStore:
 
     def _keymap(self) -> dict[str, str]:
         path = self.root / "current.json"
-        if path.exists():
+        if not path.exists():
+            return {}
+        try:
             return json.loads(path.read_text(encoding="utf-8"))
-        return {}
+        except json.JSONDecodeError as exc:
+            raise RuntimeError(
+                f"{path} is not valid JSON; repair or delete it"
+            ) from exc
 
     def _save_keymap(self, mapping: dict[str, str]) -> None:
-        (self.root / "current.json").write_text(
+        path = self.root / "current.json"
+        tmp = path.with_suffix(".tmp")
+        tmp.write_text(
             json.dumps(mapping, indent=2), encoding="utf-8"
         )
+        tmp.replace(path)
 
     def mapping(self) -> dict[str, str]:
         """A copy of the key -> current-session-id map."""
@@ -352,6 +360,7 @@ def flush_memory(agent: Any, workspace_dir: Path) -> Any:
     allowed = {"read_file", "write_file"}
     full, gate = agent.registry, agent.gate
     agent.registry = full.subset(allowed)
+    agent.registry.limit_writes(daily)
     agent.gate = PermissionGate(
         policies={"read_file": "silent", "write_file": "record"}
     )

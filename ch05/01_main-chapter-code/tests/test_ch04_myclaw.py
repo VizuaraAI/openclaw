@@ -372,3 +372,36 @@ def test_missed_steer_becomes_followup_turn(tmp_path):
         assert provider.calls == 2
 
     asyncio.run(scenario())
+
+
+def test_delete_answers_a_caller_waiting_on_the_session(tmp_path):
+    async def scenario():
+        hub = make_hub(
+            tmp_path, provider=StubProvider(["slow"], delay=0.5)
+        )
+        key = "agent:main:main"
+        runtime = hub.runtime(key)
+        running = hub.submit(runtime, "first")
+        await asyncio.sleep(0.1)
+        assert runtime.busy
+        hub.drop(key)
+        answer = await asyncio.wait_for(running.future, timeout=2)
+        assert answer == {"session": key, "reset": True}
+        await asyncio.sleep(0.6)
+
+    asyncio.run(scenario())
+
+
+def test_delete_answers_turns_still_in_the_queue(tmp_path):
+    async def scenario():
+        hub = make_hub(tmp_path)
+        key = "agent:main:main"
+        runtime = hub.runtime(key)
+        first = hub.submit(runtime, "one")
+        second = hub.submit(runtime, "two")
+        hub.drop(key)
+        for turn in (first, second):
+            answer = await asyncio.wait_for(turn.future, timeout=2)
+            assert answer == {"session": key, "reset": True}
+
+    asyncio.run(scenario())

@@ -11,7 +11,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from myclaw import config  # noqa: E402
 from myclaw.agent import AgentLoop  # noqa: E402
-from myclaw.memory import MemoryStore, Workspace  # noqa: E402
+from myclaw.memory import (  # noqa: E402
+    MAX_FILE_CHARS,
+    MemoryStore,
+    Workspace,
+)
 from myclaw.providers import (  # noqa: E402
     LLMProvider,
     LLMResponse,
@@ -23,6 +27,7 @@ from myclaw.sessions import (  # noqa: E402
     SessionStore,
     TokenMeter,
     compact,
+    flush_memory,
     from_jsonable,
     session_key,
     split_point,
@@ -272,3 +277,136 @@ if __name__ == "__main__":
             failures += 1
             print(f"FAIL {name}: {exc}")
     sys.exit(1 if failures else 0)
+
+
+def test_keymap_write_leaves_one_valid_file(tmp_path):
+    store = SessionStore(tmp_path)
+    first = store.resolve("agent:main:main")
+    second = store.reset("agent:main:main")
+    assert first != second
+    saved = json.loads(
+        (tmp_path / "current.json").read_text(encoding="utf-8")
+    )
+    assert saved == {"agent:main:main": second}
+    assert not (tmp_path / "current.tmp").exists()
+
+
+def test_damaged_keymap_names_the_file(tmp_path):
+    store = SessionStore(tmp_path)
+    (tmp_path / "current.json").write_text(
+        '{"agent:main:main": "s-', encoding="utf-8"
+    )
+    try:
+        store.resolve("agent:main:main")
+    except RuntimeError as exc:
+        assert "current.json" in str(exc)
+    else:
+        raise AssertionError("a damaged key map must not load")
+
+
+def test_workspace_marks_a_truncated_file(tmp_path):
+    workspace = Workspace(tmp_path)
+    (tmp_path / "USER.md").write_text("short", encoding="utf-8")
+    (tmp_path / "AGENTS.md").write_text(
+        "x" * (MAX_FILE_CHARS + 50), encoding="utf-8"
+    )
+    assert workspace.read("USER.md") == "short"
+    text = workspace.read("AGENTS.md")
+    assert text.startswith("x" * MAX_FILE_CHARS)
+    assert text.endswith(
+        f"[AGENTS.md truncated at {MAX_FILE_CHARS} characters]"
+    )
+
+
+def test_limit_writes_allows_one_path(tmp_path):
+    registry = default_registry().subset({"read_file", "write_file"})
+    daily = tmp_path / "memory" / "2026-08-19.md"
+    registry.limit_writes(daily)
+    refused = registry.execute(
+        ToolCall(
+            name="write_file",
+            args={
+                "path": str(tmp_path / "SOUL.md"),
+                "content": "new soul",
+            },
+        )
+    )
+    assert "may write only" in refused["error"]
+    assert not (tmp_path / "SOUL.md").exists()
+    written = registry.execute(
+        ToolCall(
+            name="write_file",
+            args={"path": daily.as_posix(), "content": "a fact"},
+        )
+    )
+    assert written == {"written_bytes": 6}
+    assert daily.read_text(encoding="utf-8") == "a fact"
+    full = default_registry()
+    full.subset({"write_file"}).limit_writes(daily)
+    assert "error" not in full.execute(
+        ToolCall(
+            name="write_file",
+            args={"path": str(tmp_path / "other.md"), "content": "x"},
+        )
+    )
+
+
+class ScriptedProvider(LLMProvider):
+    """Plays back a list of tool calls and text replies in order."""
+
+    def __init__(self, script):
+        self.script = list(script)
+        self.model = "stub"
+
+    def generate(self, messages, tools=None, system=None):
+        item = self.script.pop(0)
+        calls = [item] if isinstance(item, ToolCall) else []
+        text = "" if calls else item
+        message = {"role": "assistant", "content": text or None}
+        if calls:
+            message["tool_calls"] = calls
+        return LLMResponse(
+            text=text,
+            tool_calls=calls,
+            message=message,
+            usage=Usage(prompt=10, output=5, total=15),
+            finish_reason="STOP",
+            latency_s=0.0,
+            model="stub",
+        )
+
+
+def test_flush_writes_only_the_daily_file(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    workspace = tmp_path / "workspace"
+    workspace.mkdir()
+    (workspace / "SOUL.md").write_text("original", encoding="utf-8")
+    day = time.strftime("%Y-%m-%d", time.localtime())
+    daily = workspace / "memory" / f"{day}.md"
+    provider = ScriptedProvider(
+        [
+            ToolCall(
+                name="write_file",
+                args={
+                    "path": (workspace / "SOUL.md").as_posix(),
+                    "content": "overwritten",
+                },
+                id="c1",
+            ),
+            ToolCall(
+                name="write_file",
+                args={"path": daily.as_posix(), "content": "a fact"},
+                id="c2",
+            ),
+            "NO_REPLY",
+        ]
+    )
+    registry = default_registry()
+    agent = AgentLoop(provider=provider, registry=registry)
+    flush_memory(agent, workspace)
+    assert (workspace / "SOUL.md").read_text(
+        encoding="utf-8"
+    ) == "original"
+    assert daily.read_text(encoding="utf-8") == "a fact"
+    assert agent.registry is registry
+    assert "exec" in agent.registry.names()

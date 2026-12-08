@@ -107,8 +107,8 @@ Where each listing of the chapter lives in this folder.
 | 4.16 | `myclaw/gateway.py` | `Hub._run_turn` |
 | 4.17 | `myclaw/gateway.py` | `Hub._run_turn` |
 | 4.18 | `myclaw/gateway.py` | `Hub._work` |
-| 4.19 | `myclaw/gateway.py` | `Hub.drop`, `MessageIn` |
+| 4.19 | `myclaw/gateway.py` | `MessageIn` |
 | 4.20 | `myclaw/gateway.py` | `post_message`, `list_sessions` (in `create_app`) |
-| 4.21 | `myclaw/gateway.py` | `get_history`, `delete_session` (in `create_app`) |
+| 4.21 | `myclaw/gateway.py` | `Hub.drop`, `get_history`, `delete_session` (in `create_app`) |
 | 4.22 | `myclaw/gateway.py` | `HOT_FIELDS`, `watch_config` |
 | 4.23 | `myclaw/static/chat.html` | the `<script>` block |

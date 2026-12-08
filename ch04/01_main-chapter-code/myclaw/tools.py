@@ -95,6 +95,22 @@ class ToolRegistry:
                 registry.register(tool)
         return registry
 
+    def limit_writes(self, target: Path) -> None:
+        """Make write_file refuse every path except target."""
+        tool = self._tools["write_file"]
+
+        def handler(path: str, content: str) -> dict[str, Any]:
+            if Path(path).expanduser().resolve() != target.resolve():
+                return {
+                    "error": "this turn may write only "
+                    f"{target.as_posix()}"
+                }
+            return tool.handler(path, content)
+
+        self._tools["write_file"] = Tool(
+            tool.name, tool.description, tool.parameters, handler
+        )
+
     def execute(self, call: ToolCall) -> dict[str, Any]:
         """Validate and run one tool call; errors become results."""
         tool = self._tools.get(call.name)

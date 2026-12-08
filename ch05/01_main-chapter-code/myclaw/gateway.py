@@ -279,6 +279,12 @@ class Hub:
                     )
                     await self._run_turn(runtime, follow)
                 runtime.steer_times.clear()
+            except asyncio.CancelledError:
+                if not turn.future.done():
+                    turn.future.set_result(
+                        {"session": runtime.key, "reset": True}
+                    )
+                raise
             except Exception as exc:
                 if not turn.future.done():
                     turn.future.set_exception(exc)
@@ -342,6 +348,11 @@ class Hub:
         runtime = self.runtimes.pop(key, None)
         if runtime and runtime.worker:
             runtime.worker.cancel()
+            while not runtime.queue.empty():
+                turn = runtime.queue.get_nowait()
+                turn.future.set_result(
+                    {"session": key, "reset": True}
+                )
         return self.store.reset(key)
 
 

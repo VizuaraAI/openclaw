@@ -29,7 +29,11 @@ class Workspace:
         if not path.exists():
             return None
         text = path.read_text(encoding="utf-8")
-        return text[:MAX_FILE_CHARS]
+        if len(text) > MAX_FILE_CHARS:
+            text = text[:MAX_FILE_CHARS] + (
+                f"\n[{name} truncated at {MAX_FILE_CHARS} characters]"
+            )
+        return text
 
     def daily_logs(self, days: int = 2) -> list[tuple[str, str]]:
         """Today's and yesterday's notes, oldest first."""

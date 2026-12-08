@@ -84,7 +84,7 @@ Where each listing of the chapter lives in this folder.
 | 3.17 | `myclaw/sessions.py` | `compact` |
 | 3.18 | `myclaw/sessions.py` | `compact` |
 | 3.19 | `myclaw/sessions.py` | `Session._apply_compaction` |
-| 3.20 | `myclaw/tools.py` | `ToolRegistry.subset` |
+| 3.20 | `myclaw/tools.py` | `ToolRegistry.subset`, `ToolRegistry.limit_writes` |
 | 3.21 | `myclaw/sessions.py` | `FLUSH_PROMPT`, `flush_memory` |
 | 3.22 | `myclaw/sessions.py` | `maintain` |
 | 3.23 | `myclaw/memory.py` | imports, `BOOTSTRAP_FILES`, `MAX_FILE_CHARS`, `HALF_LIFE_DAYS` |
