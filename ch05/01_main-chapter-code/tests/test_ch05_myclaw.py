@@ -806,15 +806,22 @@ def test_mcp_stop_kills_a_server_behind_a_launcher(tmp_path, monkeypatch):
 
 
 def process_exists(pid):
+    """True while the process runs. A killed process stays in the
+    process table as a zombie until its new parent reaps it, and
+    os.kill(pid, 0) succeeds on a zombie, so a zombie counts as gone."""
     if sys.platform == "win32":
         found = subprocess.run(["tasklist", "/FI", f"PID eq {pid}", "/NH"],
                                capture_output=True, text=True).stdout
         return str(pid) in found
-    try:
-        os.kill(pid, 0)
-    except OSError:
-        return False
-    return True
+    if Path("/proc").is_dir():
+        try:
+            stat = Path(f"/proc/{pid}/stat").read_text()
+        except OSError:
+            return False
+        return stat.rsplit(")", 1)[1].split()[0] != "Z"
+    state = subprocess.run(["ps", "-o", "stat=", "-p", str(pid)],
+                           capture_output=True, text=True).stdout.strip()
+    return bool(state) and not state.startswith("Z")
 
 
 SLOW_MODERN_SERVER = r'''
