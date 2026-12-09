@@ -35,19 +35,19 @@ example), and the chapter 3 scripts keep their state in
 | `ch02/registry_demo.py` | 2.5 | no | runs the tool registry against four failing tool calls |
 | `ch03/setup_home.py` | 3.3 | no | creates `worked_examples/ch03/home/workspace/` from the example files in `ch03/01_main-chapter-code/workspace/` |
 | `ch03/meter_demo.py` | 3.2 | yes | compares the token meter's estimate with the prompt tokens the API reports |
-| `ch03/soul_contrast.py` | 3.3 | yes | asks one question under two `SOUL.md` files; it runs `setup_home.py` first if the workspace is missing |
+| `ch03/soul_contrast.py` | 3.3 | yes | asks one question in two new sessions under two `SOUL.md` files; it runs `setup_home.py` first if the workspace is missing, and writes today's daily log |
 | `ch03/memory_search_demo.py` | 3.4 | yes | saves ten memories and compares vector, keyword, and hybrid search |
 | `ch04/ws_client.py` | 4.5 | no (the gateway uses its own key) | a terminal WebSocket client for the gateway |
 
 The replies you get will differ from the printed captures, because the
-model does not answer the same way twice. The replies of
-`soul_contrast.py` also depend on what the workspace's daily logs hold.
-The chapter's capture ran in a home whose daily log already held the
-plan for the disk, so the model answered from it. In a fresh home, the
-model can instead try to check the disk with a tool. The workspace files
-mention tools, but the script registers none, so the API rejects the
-call (finish reason `MALFORMED_FUNCTION_CALL`) and the reply comes back
-empty.
+model does not answer the same way twice.
+
+The chapter's `soul_contrast.py` capture ran after the memory flush of
+section 3.2 had written the owner's facts into the daily log, so both
+replies cite the Saturday plan from it. The script recreates that state:
+before it asks, it writes today's daily log into its home with the facts
+the flush saved, worded as in the chapter's compaction capture. If the
+home already has a log for today, the script leaves it as it is.
 
 To use `ws_client.py`, start the chapter 4 gateway first, then connect
 with the token from its `config.json`:
@@ -62,7 +62,9 @@ python worked_examples/ch04/ws_client.py --token YOUR_TOKEN --send "hello"
 ## Tests
 
 The offline smoke tests check that every script starts from a clean clone
-and run the scripts that need no API key:
+and run the scripts that need no API key. They also run
+`soul_contrast.py` with a stand-in for the API and check that today's
+daily log is in both system prompts:
 
 ```bash
 pip install -r ch04/01_main-chapter-code/requirements.txt

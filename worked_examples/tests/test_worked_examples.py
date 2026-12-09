@@ -6,6 +6,7 @@ variables are set to empty strings, so no test can reach the API.
 """
 
 import ast
+import json
 import os
 import secrets
 import shutil
@@ -115,6 +116,81 @@ def test_soul_b_in_the_script_matches_the_example_file():
     )
     example = ROOT / "ch03" / "01_main-chapter-code" / "workspace"
     assert soul_b == (example / "SOUL_B.md").read_text(encoding="utf-8")
+
+
+SOUL_DRIVER = '''\
+import json
+import sys
+
+sys.path.insert(0, sys.argv[1])
+import soul_contrast
+from myclaw.providers import LLMProvider, LLMResponse, Usage
+
+calls = []
+
+
+class Recorder(LLMProvider):
+    """Stands in for Gemini: records each request, replies "ok"."""
+
+    model = "stub"
+
+    def generate(self, messages, tools=None, system=None):
+        calls.append(
+            {"system": system, "tools": tools, "messages": len(messages)}
+        )
+        return LLMResponse(
+            text="ok",
+            tool_calls=[],
+            message={"role": "assistant", "content": "ok"},
+            usage=Usage(prompt=1, output=1, total=2),
+            finish_reason="STOP",
+            latency_s=0.0,
+            model="stub",
+        )
+
+
+soul_contrast.GeminiProvider = Recorder
+soul_contrast.main()
+with open(sys.argv[2], "w", encoding="utf-8") as f:
+    json.dump(calls, f)
+'''
+
+
+def test_soul_contrast_puts_the_daily_log_in_both_prompts(clone):
+    driver = clone / "soul_driver.py"
+    driver.write_text(SOUL_DRIVER, encoding="utf-8")
+    scripts = clone / "worked_examples" / "ch03"
+    example = clone / "ch03" / "01_main-chapter-code" / "workspace"
+    soul_a = (example / "SOUL.md").read_text(encoding="utf-8")
+    soul_b = (example / "SOUL_B.md").read_text(encoding="utf-8")
+    day = time.strftime("%Y-%m-%d", time.localtime())
+    for attempt in ("first", "second"):  # a re-run gets fresh sessions too
+        out = clone / f"calls-{attempt}.json"
+        result = subprocess.run(
+            [sys.executable, str(driver), str(scripts), str(out)],
+            cwd=clone,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            env=offline_env(),
+            timeout=60,
+        )
+        assert result.returncode == 0, result.stderr
+        calls = json.loads(out.read_text(encoding="utf-8"))
+        assert len(calls) == 2, attempt
+        for call in calls:
+            assert f"## memory/{day}.md" in call["system"], attempt
+            assert (
+                "Upcoming (Saturday): Move the photo archive"
+                in call["system"]
+            ), attempt
+            assert call["tools"] == [], attempt  # no tools registered
+            assert call["messages"] == 1, attempt  # a fresh session
+        assert soul_a in calls[0]["system"], attempt
+        assert soul_b in calls[1]["system"], attempt
+        assert soul_b not in calls[0]["system"], attempt
+    home_soul = scripts / "home" / "workspace" / "SOUL.md"
+    assert home_soul.read_text(encoding="utf-8") == soul_a
 
 
 def free_port():
